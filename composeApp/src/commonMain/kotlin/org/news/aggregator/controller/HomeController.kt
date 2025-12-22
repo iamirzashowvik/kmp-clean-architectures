@@ -1,4 +1,4 @@
-package org.news.aggregator.viewmodel
+package org.news.aggregator.controller
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,7 +9,7 @@ import kotlinx.coroutines.launch
 import org.news.aggregator.model.NewsItem
 import org.news.aggregator.repository.NewsRepository
 
-class HomeViewModel : ViewModel() {
+class HomeController : ViewModel() {
     private val repository = NewsRepository()
     private val _news = MutableStateFlow<List<NewsItem>>(emptyList())
     val news: StateFlow<List<NewsItem>> = _news.asStateFlow()

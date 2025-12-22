@@ -9,29 +9,29 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.news.aggregator.controller.DetailsController
+import org.news.aggregator.controller.HomeController
 import org.news.aggregator.ui.DetailsScreen
 import org.news.aggregator.ui.HomeScreen
 import org.news.aggregator.ui.SplashScreen
-import org.news.aggregator.viewmodel.DetailsViewModel
-import org.news.aggregator.viewmodel.HomeViewModel
 
 @Composable
 @Preview
 fun App() {
     MaterialTheme {
         val navController = rememberNavController()
-        val homeViewModel: HomeViewModel = viewModel { HomeViewModel() }
-        val detailsViewModel: DetailsViewModel = viewModel { DetailsViewModel() }
+        val homeController: HomeController = viewModel { HomeController() }
+        val detailsController: DetailsController = viewModel { DetailsController() }
 
         NavHost(navController = navController, startDestination = "splash") {
             composable("splash") {
                 SplashScreen(navController)
             }
             composable("home") {
-                HomeScreen(navController, homeViewModel)
+                HomeScreen(navController, homeController)
             }
             composable("details") {
-                DetailsScreen(navController, homeViewModel)
+                DetailsScreen(navController, homeController)
             }
         }
     }

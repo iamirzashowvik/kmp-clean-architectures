@@ -25,15 +25,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import org.news.aggregator.viewmodel.HomeViewModel
+import org.news.aggregator.controller.HomeController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailsScreen(
     navController: NavController, 
-    viewModel: HomeViewModel
+    controller: HomeController
 ) {
-    val newsItem by viewModel.selectedNews.collectAsState()
+    val newsItem by controller.selectedNews.collectAsState()
 
     Scaffold(
         topBar = {
