@@ -32,13 +32,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import org.news.aggregator.model.NewsItem
-import org.news.aggregator.controller.HomeController
+import org.news.aggregator.viewmodel.HomeViewModel
+import org.news.aggregator.contract.HomeIntent
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
 @Composable
-fun HomeScreen(navController: NavController, controller: HomeController = viewModel { HomeController() }) {
-    val newsList by controller.news.collectAsState()
+fun HomeScreen(navController: NavController, viewModel: HomeViewModel = viewModel { HomeViewModel() }) {
+    val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
         topBar = {
@@ -52,9 +53,9 @@ fun HomeScreen(navController: NavController, controller: HomeController = viewMo
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(paddingValues)
         ) {
-            items(newsList) { news ->
+            items(uiState.newsList) { news ->
                 NewsItemRow(news) {
-                    controller.selectNews(news)
+                    viewModel.handleIntent(HomeIntent.SelectNews(news))
                     navController.navigate("details") 
                 }
             }
